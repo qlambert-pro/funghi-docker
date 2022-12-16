@@ -18,6 +18,9 @@ WORKDIR /src
 RUN make
 RUN make install
 
+# print out the hashlink version
+RUN hl
+
 
 # ===============================================================
 FROM haxe:4.2-bullseye
@@ -28,7 +31,9 @@ LABEL maintainer="haath@protonmail.com"
 COPY --from=build-env /usr/local/bin/hl /usr/local/bin/
 COPY --from=build-env /usr/local/lib/*.hdll /usr/local/lib/
 COPY --from=build-env /usr/local/lib/libhl.so /usr/local/lib/
-COPY --from=build-env /usr/local/include/{hl.h,hlc.h,hlc_main.c} /usr/local/include/
+COPY --from=build-env /usr/local/include/hl.h /usr/local/include/
+COPY --from=build-env /usr/local/include/hlc.h /usr/local/include/
+COPY --from=build-env /usr/local/include/hlc_main.c /usr/local/include/
 
 # print out the hashlink version
 RUN hl
