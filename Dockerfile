@@ -19,7 +19,7 @@ RUN make
 RUN make install
 
 # print out the hashlink version
-RUN hl
+RUN hl --version
 
 
 # ===============================================================
@@ -36,6 +36,6 @@ COPY --from=build-env /usr/local/include/hlc.h /usr/local/include/
 COPY --from=build-env /usr/local/include/hlc_main.c /usr/local/include/
 
 # print out the hashlink version
-RUN hl
+RUN hl --version
 
 CMD [ "hl" ]
