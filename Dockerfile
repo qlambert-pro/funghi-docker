@@ -1,7 +1,8 @@
 # ===============================================================
 FROM haxe:4.2-bullseye AS build-env
 
-ENV HASHLINK_VERSION 1.12
+ARG HASHLINK_VERSION
+ENV HASHLINK_VERSION=$HASHLINK_VERSION
 
 # install dependencies
 RUN apt-get update
@@ -15,7 +16,7 @@ WORKDIR /src
 
 # compile hashlink
 RUN make
-RUN make-install
+RUN make install
 
 
 # ===============================================================

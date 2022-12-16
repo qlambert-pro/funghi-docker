@@ -8,3 +8,7 @@
 
 </div>
 
+---
+
+Simple Docker image based on the official Haxe debian image, with [HashLink](https://hashlink.haxe.org/) installed.
+

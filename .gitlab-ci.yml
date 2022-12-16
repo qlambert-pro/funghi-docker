@@ -2,6 +2,7 @@ image: docker:19.03.12
 
 variables:
   IMAGE_NAME: haath/haxe-hl
+  HASHLINK_VERSION: 1.12
 
 
 services:
@@ -11,5 +12,5 @@ services:
 build:
   stage: build
   script:
-  - docker build -t $IMAGE_NAME .
+  - docker build -t $IMAGE_NAME --build-arg HASHLINK_VERSION=$HASHLINK_VERSION .
   - docker login -u "$DOCKER_USERNAME" -p "$DOCKER_PASSWORD"
