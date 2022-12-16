@@ -1,0 +1,15 @@
+image: docker:19.03.12
+
+variables:
+  IMAGE_NAME: haath/haxe-hl
+
+
+services:
+- docker:19.03.12-dind
+
+
+build:
+  stage: build
+  script:
+  - docker build -t $IMAGE_NAME .
+  - docker login -u "$DOCKER_USERNAME" -p "$DOCKER_PASSWORD"
