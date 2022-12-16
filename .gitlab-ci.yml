@@ -14,3 +14,5 @@ build:
   script:
   - docker build -t $IMAGE_NAME --build-arg HASHLINK_VERSION=$HASHLINK_VERSION .
   - docker login -u "$DOCKER_USERNAME" -p "$DOCKER_PASSWORD"
+  - docker push $IMAGE_NAME ${$IMAGE_NAME}:latest
+  - docker push $IMAGE_NAME ${$IMAGE_NAME}:${HASHLINK_VERSION}
