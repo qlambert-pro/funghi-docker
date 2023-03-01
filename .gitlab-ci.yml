@@ -2,7 +2,7 @@ image: docker:19.03.12
 
 variables:
   IMAGE_NAME: haath/haxe-hl
-  HASHLINK_VERSION: "1.12"
+  HASHLINK_VERSION: "1.13"
 
 
 services:
