@@ -1,5 +1,5 @@
 # ===============================================================
-FROM haxe:4.3-bullseye AS build-env
+FROM haxe:4.3.1-bullseye AS build-env
 
 ARG HASHLINK_VERSION
 ENV HASHLINK_VERSION=$HASHLINK_VERSION
@@ -23,7 +23,7 @@ RUN hl --version && echo ""
 
 
 # ===============================================================
-FROM haxe:4.3-bullseye
+FROM haxe:4.3.1-bullseye
 
 LABEL maintainer="haath@protonmail.com"
 
