@@ -7,7 +7,7 @@ ENV HASHLINK_VERSION=$HASHLINK_VERSION
 # install dependencies
 RUN apt-get update
 RUN apt-get install -y build-essential
-RUN apt-get install -y libpng-dev libturbojpeg-dev libvorbis-dev libopenal-dev libsdl2-dev libmbedtls-dev libuv1-dev libsqlite3-dev
+RUN apt-get install -y libpng-dev libturbojpeg-dev libvorbis-dev libopenal-dev libsdl2-dev libglu1-mesa-dev libmbedtls-dev libuv1-dev libsqlite3-dev
 
 # clone hashlink into /src
 RUN mkdir /src
@@ -29,7 +29,7 @@ LABEL maintainer="haath@protonmail.com"
 
 # install dependencies
 RUN apt-get update
-RUN apt-get install -y libpng-dev libturbojpeg-dev libvorbis-dev libopenal-dev libsdl2-dev libmbedtls-dev libuv1-dev libsqlite3-dev
+RUN apt-get install -y libpng-dev libturbojpeg-dev libvorbis-dev libopenal-dev libsdl2-dev libglu1-mesa-dev libmbedtls-dev libuv1-dev libsqlite3-dev
 
 # copy hashlink from the build environment
 COPY --from=build-env /usr/local/bin/hl /usr/local/bin/
