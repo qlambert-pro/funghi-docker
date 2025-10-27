@@ -1,5 +1,5 @@
 # ===============================================================
-FROM haxe:4.3.6-bookworm AS build-env
+FROM haxe:latest AS build-env
 
 ARG HASHLINK_VERSION
 ENV HASHLINK_VERSION=$HASHLINK_VERSION
@@ -23,9 +23,7 @@ RUN hl --version && echo ""
 
 
 # ===============================================================
-FROM haxe:4.3.6-bookworm
-
-LABEL maintainer="haath@protonmail.com"
+FROM haxe:latest
 
 # install dependencies
 RUN apt-get update
