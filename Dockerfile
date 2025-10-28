@@ -1,9 +1,6 @@
 # ===============================================================
 FROM haxe:latest AS build-env
 
-ARG HASHLINK_VERSION
-ENV HASHLINK_VERSION=$HASHLINK_VERSION
-
 # install dependencies
 RUN apt-get update
 RUN apt-get install -y build-essential
@@ -11,7 +8,7 @@ RUN apt-get install -y libpng-dev libturbojpeg-dev libvorbis-dev libopenal-dev l
 
 # clone hashlink into /src
 RUN mkdir /src
-RUN git clone --depth 1 --branch $HASHLINK_VERSION https://github.com/HaxeFoundation/hashlink /src
+RUN git clone --depth 1 https://github.com/HaxeFoundation/hashlink /src
 WORKDIR /src
 
 # compile hashlink
