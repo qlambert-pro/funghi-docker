@@ -24,7 +24,7 @@ FROM haxe:latest
 
 # install dependencies
 RUN apt-get update
-RUN apt-get install -y --no-install-recommends make lame inkscape snap rita imagemagick libpng-dev libturbojpeg-dev libvorbis-dev libopenal-dev libsdl2-dev libglu1-mesa-dev libmbedtls-dev libuv1-dev libsqlite3-dev
+RUN apt-get install -y --no-install-recommends make lame inkscape snap krita imagemagick libpng-dev libturbojpeg-dev libvorbis-dev libopenal-dev libsdl2-dev libglu1-mesa-dev libmbedtls-dev libuv1-dev libsqlite3-dev
 RUN snap install blender --classic
 
 # copy hashlink from the build environment
