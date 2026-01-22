@@ -24,7 +24,8 @@ FROM haxe:latest
 
 # install dependencies
 RUN apt-get update
-RUN apt-get install -y --no-install-recommends make lame inkscape blender krita imagemagick libpng-dev libturbojpeg-dev libvorbis-dev libopenal-dev libsdl2-dev libglu1-mesa-dev libmbedtls-dev libuv1-dev libsqlite3-dev
+RUN apt-get install -y --no-install-recommends make lame inkscape snap rita imagemagick libpng-dev libturbojpeg-dev libvorbis-dev libopenal-dev libsdl2-dev libglu1-mesa-dev libmbedtls-dev libuv1-dev libsqlite3-dev
+RUN snap install blender --classic
 
 # copy hashlink from the build environment
 COPY --from=build-env /usr/local/bin/hl /usr/local/bin/
@@ -36,5 +37,8 @@ COPY --from=build-env /usr/local/include/hlc_main.c /usr/local/include/
 
 # print out the hashlink version
 RUN hl --version && echo ""
+RUN blender --version && echo ""
+RUN inkscape --version && echo ""
+RUN krita --version && echo ""
 
 CMD [ "hl" ]
