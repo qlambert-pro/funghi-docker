@@ -21,7 +21,7 @@ RUN hl --version && echo ""
 # ===============================================================
 FROM ubuntu:latest AS snap-env
 
-##install blender
+RUN apt-get update
 RUN apt-get install -y --no-install-recommends snapd
 RUN snap install blender --classic
 
