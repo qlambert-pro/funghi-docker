@@ -19,18 +19,13 @@ RUN make install
 RUN hl --version && echo ""
 
 # ===============================================================
-FROM ubuntu:latest AS snap-env
-
-RUN apt-get update
-RUN apt-get install -y --no-install-recommends snapd
-RUN snap install blender --classic
-
- # ===============================================================
 FROM haxe:latest
 
 # install dependencies
 RUN apt-get update
-RUN apt-get install -y --no-install-recommends make lame inkscape krita imagemagick libpng-dev libturbojpeg-dev libvorbis-dev libopenal-dev libsdl2-dev libglu1-mesa-dev libmbedtls-dev libuv1-dev libsqlite3-dev
+RUN apt-get install -y --no-install-recommends make lame inkscape krita snapd imagemagick libpng-dev libturbojpeg-dev libvorbis-dev libopenal-dev libsdl2-dev libglu1-mesa-dev libmbedtls-dev libuv1-dev libsqlite3-dev
+RUN systemctl start snapd
+RUN snap install blender --classic
 
 # copy hashlink from the build environment
 COPY --from=build-env /usr/local/bin/hl /usr/local/bin/
@@ -39,7 +34,6 @@ COPY --from=build-env /usr/local/lib/libhl.so /usr/local/lib/
 COPY --from=build-env /usr/local/include/hl.h /usr/local/include/
 COPY --from=build-env /usr/local/include/hlc.h /usr/local/include/
 COPY --from=build-env /usr/local/include/hlc_main.c /usr/local/include/
-COPY --from=snap-env /usr/bin/blender /usr/bin/blender
 
 # print out the hashlink version
 RUN hl --version && echo ""
