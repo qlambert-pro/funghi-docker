@@ -33,9 +33,8 @@ COPY --from=build-env /usr/local/include/hl.h /usr/local/include/
 COPY --from=build-env /usr/local/include/hlc.h /usr/local/include/
 COPY --from=build-env /usr/local/include/hlc_main.c /usr/local/include/
 
-# print out the hashlink version
+# print out the tools version
 RUN hl --version && echo ""
-RUN blender --version && echo ""
 RUN inkscape --version && echo ""
 RUN krita --version && echo ""
 
